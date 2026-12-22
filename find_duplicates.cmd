@@ -48,7 +48,7 @@ if not exist "%ARG_FOLDER%\" (
 
 if "%ARG_MASK%"=="" set ARG_MASK=*.*
 
-rem wmic ╨▓╨╕╨┤╨░╨╗╨╡╨╜╨╛ ╤Г ╤Б╤Г╤З╨░╤Б╨╜╨╕╤Е ╨╖╨▒╤Ц╤А╨║╨░╤Е Windows (11 24H2+), ╤В╨╛╨╝╤Г ╨┤╨░╤В╤Г ╨╛╤В╤А╨╕╨╝╤Г╤Ф╨╝╨╛ ╤З╨╡╤А╨╡╨╖ PowerShell
+rem wmic удален в новых сборках Windows (11 24H2+), поэтому дату получаем через PowerShell
 set "DT="
 for /f %%I in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set "DT=%%I"
 if not defined DT set "DT=00000000_000000"
@@ -111,7 +111,7 @@ goto :EOF
 :HELP
 echo.
 echo  ============================================
-echo   SHA-256 Duplicate Finder v3.3
+echo   SHA-256 Duplicate Finder v3.4
 echo  ============================================
 echo.
 echo  Находит все дубликаты файлов в папке и подпапках,
